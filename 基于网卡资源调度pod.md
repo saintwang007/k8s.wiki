@@ -2,7 +2,8 @@
 目前k8s提供了基于node的cpu、memory资源去分配和调度pod。<br>
 但是业务场景中有考虑网卡和磁盘等资源情况，譬如一个服务实例使用网卡40MB/s，在一台千兆100MB/s网卡的机器上，不能让其部署3个这样的服务实例。这该怎么办呢？
 
-### 方案：（使用k8s的不透明整型资源的功能）
+### 方案：
+可以使用k8s的不透明整型资源的功能。
 1. 为集群中每个node添加‘mynet’资源
 ```
 curl --header "Content-Type: application/json-patch+json" \
